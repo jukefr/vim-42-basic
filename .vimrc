@@ -1,5 +1,3 @@
-" PLUGINS
-" =================================================================
 call plug#begin()
 
 " Formatter c_formatter_42
@@ -12,21 +10,60 @@ Plug 'alexandregv/norminette-vim'
 " Language Server
 Plug 'neoclide/coc.nvim'
 
-call plug#end()
-" =================================================================
+" Theme
+Plug 'dracula/vim', { 'as': 'dracula' }
 
-" BASE CONFIG
-" =================================================================
+"  NerdTree (File Explorer)
+Plug 'preservim/nerdtree'
+
+" Show Keybinds
+Plug 'liuchengxu/vim-which-key'
+
+" Debugger
+Plug 'puremourning/vimspector'
+
+call plug#end()
+
 set number
 let mapleader = " " " map leader to Space
 "set mouse=a
-map <leader>h :Stdheader<CR>
-" =================================================================
+
+"map <leader>h :Stdheader<CR>
+set tabstop=4
+set shiftwidth=4
+set noexpandtab
+
+colorscheme dracula 
+
+"map <leader>d :call CocAction('jumpDefinition', v:false)<CR>
+set backspace=indent,eol,start
+"map <leader>t :ERDTreeToggle<CR>
+
+" Vimspector
+let g:vimspector_configurations = {
+  \ 'Launch': {
+  \   'adapter': 'vscode-cpptools',
+  \   'filetypes': ['c', 'cpp'],
+  \   'breakpoints': {
+  \	    'exception': {
+  \       'all': 'N'
+  \	    }
+  \   },
+  \   'configuration': {
+  \     'request': 'launch',
+  \     'program': '${workspaceFolder}/a.out',
+  \     'args': [],
+  \     'cwd': '${workspaceFolder}',
+  \     'MIMode': 'gdb',
+  \     'externalConsole': v:true
+  \   }
+  \ }
+\ }
 
 " C_FORMATTER_42 CONFIG
 " =================================================================
 "let g:c_formatter_42_format_on_save=1
-nmap <leader>f :CFormatter42<CR>
+"nmap <leader>f :CFormatter42<CR>
 " =================================================================
 
 " NORMINETTE CONFIG
@@ -91,8 +128,39 @@ else
 endif
 " ...
 " GoTo code navigation
-nmap <leader>d <Plug>(coc-definition)
+"nmap <leader>d <Plug>(coc-definition)
 " ...
 " Symbol renaming
-nmap <leader>r <Plug>(coc-rename)
+"nmap <leader>r <Plug>(coc-rename)
 " =================================================================
+
+" WHICH_KEY
+" =================================================================
+"nmap <leader>d <Plug>VimspectorContinue
+command! DebugStop :call vimspector#Stop()
+command! DebugClose :tabc
+command! DebugStopClose execute 'DebugStop' | sleep | execute 'DebugClose'
+command! DebugBuild :silent !cc -Wall -Wextra -Werror -g3 *.c
+command! DebugStart :call vimspector#Continue()
+command! DebugBuildStart execute 'DebugBuild' | execute 'DebugStart'
+
+nnoremap <silent> <leader> :WhichKey '<Space>'<CR>
+let g:which_key_map = {
+	\ 'name' : 'Keybinds',
+	\ 'f' : [ ':CFormatter42', 'Format Document To Norme' ],
+	\ 't' : [ ':NERDTreeToggle', 'Tree File Toggle' ],
+	\ 'h' : [ ':Stdheader', 'Header 42 Insert' ],
+	\ 'r' : [ '<Plug>(coc-rename)', 'Rename Symbol' ],
+	\ 'g' : [ '<Plug>(coc-definition)', 'Go To Definition' ],
+	\ 'd' : {
+		\ 'name': 'Debug',
+		\ 's': [':DebugBuildStart', 'Start (Build and Debug)'],
+		\ 'b': ['<Plug>VimspectorToggleBreakpoint', 'Breakpoint Toggle'],
+		\ 'n': ['<Plug>VimspectorStepInto', 'Next Step'],
+		\ 'c': [':DebugStopClose', 'Close And Stop'],
+	  \ },
+    \ 'b' : [ ':terminal ++shell cc -Wall -Wextra -Werror -g3 % && echo Build successful you can :q this window.', 'Build' ], 
+	\ }
+call which_key#register('<Space>', "g:which_key_map")
+" =================================================================
+

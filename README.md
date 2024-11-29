@@ -7,4 +7,5 @@
 5. open vim run `:PlugInstall`
 6. in vim again run `:call coc#util#install()`
 7. still in vim run `:CocInstall coc-clangd`
-8. all done
+8. still in vim run `:VimspectorInstall vscode-cpptools`
+9. all done press SPACE to see keybinds
