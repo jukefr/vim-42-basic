@@ -26,7 +26,7 @@ call plug#end()
 
 set number
 let mapleader = " " " map leader to Space
-"set mouse=a
+set mouse=a
 
 "map <leader>h :Stdheader<CR>
 set tabstop=4
@@ -141,7 +141,8 @@ command! DebugStop :call vimspector#Stop()
 command! DebugClose :tabc
 command! DebugStopClose execute 'DebugStop' | sleep | execute 'DebugClose'
 command! DebugBuild :silent !cc -Wall -Wextra -Werror -g3 *.c
-command! DebugStart :call vimspector#Continue()
+command! DebugContinue :call vimspector#Continue()
+command! DebugStart :SyntasticReset | execute 'DebugContinue'
 command! DebugBuildStart execute 'DebugBuild' | execute 'DebugStart'
 
 nnoremap <silent> <leader> :WhichKey '<Space>'<CR>
@@ -155,6 +156,7 @@ let g:which_key_map = {
 	\ 'd' : {
 		\ 'name': 'Debug',
 		\ 's': [':DebugBuildStart', 'Start (Build and Debug)'],
+		\ 'S': [':DebugStart', 'Start (Debug Only)'],
 		\ 'b': ['<Plug>VimspectorToggleBreakpoint', 'Breakpoint Toggle'],
 		\ 'n': ['<Plug>VimspectorStepInto', 'Next Step'],
 		\ 'c': [':DebugStopClose', 'Close And Stop'],
