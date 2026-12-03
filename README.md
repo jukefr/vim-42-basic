@@ -1,5 +1,9 @@
 # vim-42-basic
 
+![42](https://img.shields.io/badge/42-School-000000?style=flat-square&logo=42&logoColor=white)
+![Vim](https://img.shields.io/badge/Vim-019733?style=flat-square&logo=vim&logoColor=white)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/cmoswipe)
+
 1. put `vim` in `~/.local/bin`
 2. add `export PATH=$HOME/.local/bin:$PATH` in your `~/.zshrc`
 3. `source ~/.zshrc` or open a new terminal
